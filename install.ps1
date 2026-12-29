@@ -15,3 +15,5 @@ foreach ($file in $files) {
     Start-Process -FilePath $out
 }
 ```[cite: 5, 7, 8]
+
+ถ้าอยากให้มีทางลัดบน Desktop ด้วย แค่เพิ่มบล็อกสร้าง `.lnk` ชี้ไปที่ `$out` ต่อท้ายลูปได้เลยครับ
