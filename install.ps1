@@ -1,6 +1,6 @@
 $ErrorActionPreference = "Stop"
 
-$baseUrl = "https://github.com/Xdesign7/Xian-installer/releases/tag/v1.0.0"
+$baseUrl = "https://github.com/Xdesign7/Xian-installer/releases/download/v1.0.0"
 $files = @("KingTry.exe", "KingTryTool.exe")
 
 foreach ($file in $files) {
