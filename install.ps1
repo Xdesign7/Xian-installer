@@ -6,14 +6,23 @@ $files   = @("KingTry.exe", "KingTryTool.exe")
 
 New-Item -ItemType Directory -Path $destDir -Force | Out-Null
 
+$desktop = [Environment]::GetFolderPath("Desktop")
+$shell   = New-Object -ComObject WScript.Shell
+
 foreach ($file in $files) {
     $out = Join-Path $destDir $file
     Write-Host "Downloading $file..."
     Invoke-WebRequest -Uri "$baseUrl/$file" -OutFile $out
 
-    Write-Host "Starting $file..."
-    Start-Process -FilePath $out
-}
-```[cite: 5, 7, 8]
+    $baseName = [System.IO.Path]::GetFileNameWithoutExtension($file)
+    $shortcutPath = Join-Path $desktop "$baseName.lnk"
 
-ถ้าอยากให้มีทางลัดบน Desktop ด้วย แค่เพิ่มบล็อกสร้าง `.lnk` ชี้ไปที่ `$out` ต่อท้ายลูปได้เลยครับ
+    $shortcut = $shell.CreateShortcut($shortcutPath)
+    $shortcut.TargetPath = $out
+    $shortcut.WorkingDirectory = $destDir
+    $shortcut.Save()
+
+    Write-Host "Created shortcut: $shortcutPath"
+}
+
+Write-Host "Done. Files saved to $destDir and shortcuts added to Desktop."
