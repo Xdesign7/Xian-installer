@@ -2,7 +2,7 @@ $ErrorActionPreference = "Stop"
 
 $baseUrl = "https://github.com/Xdesign7/Xian-installer/releases/download/v1.0.0"
 $destDir = "C:\KingTry"
-$files   = @("KingTry.exe", "KingTryTool.exe")
+$files   = @("KingTry.exe", "KingTryToolBox.exe")
 
 New-Item -ItemType Directory -Path $destDir -Force | Out-Null
 
